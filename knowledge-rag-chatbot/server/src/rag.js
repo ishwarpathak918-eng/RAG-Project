@@ -2,7 +2,14 @@ import OpenAI from "openai";
 import { readStore, writeStore } from "./store.js";
 import { v4 as uuid } from "uuid";
 
-function getClient() {\n  if (!process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not configured.");\n  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n}
+
+function getClient() {
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error("OPENAI_API_KEY is not configured.");
+  }
+  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+}
+
 const embeddingModel = process.env.EMBEDDING_MODEL || "text-embedding-3-small";
 const chatModel = process.env.CHAT_MODEL || "gpt-4o-mini";
 
